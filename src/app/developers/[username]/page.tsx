@@ -158,11 +158,11 @@ export default async function DeveloperProfilePage({
         />
       </div>
 
-      <div className="relative overflow-hidden rounded-3xl border border-border/40 bg-card/25 backdrop-blur-md p-6 sm:p-10 shadow-[0_0_50px_rgba(16,185,129,0.03)]">
+      <div className="relative overflow-hidden rounded-3xl border border-border/40 bg-card/25 backdrop-blur-md p-6 sm:p-10 shadow-[0_0_50px_rgba(0,0,0,0.03)]">
         <div className="absolute top-0 right-0 w-80 h-80 bg-primary/10 rounded-full blur-[90px] pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left">
-          <div className="relative h-32 w-32 sm:h-40 sm:w-40 overflow-hidden rounded-full border-2 border-primary/30 p-1.5 bg-background shadow-[0_0_25px_rgba(16,185,129,0.15)] shrink-0 group">
+          <div className="relative h-32 w-32 sm:h-40 sm:w-40 overflow-hidden rounded-full border-2 border-primary/30 p-1.5 bg-background shadow-[0_0_25px_rgba(0,0,0,0.12)] shrink-0 group">
             <div className="relative h-full w-full overflow-hidden rounded-full">
               <Avatar
                 src={dev.avatarUrl}
@@ -257,7 +257,7 @@ export default async function DeveloperProfilePage({
               <span className="text-xs font-bold font-mono text-muted-foreground uppercase tracking-wider">
                 Followers Rank
               </span>
-              <Award className="h-5 w-5 text-emerald-400" />
+              <Award className="h-5 w-5 text-neutral-900" />
             </div>
             <div>
               <div className="text-4xl font-extrabold tracking-tight font-mono text-foreground">
@@ -276,7 +276,7 @@ export default async function DeveloperProfilePage({
               <span className="text-xs font-bold font-mono text-muted-foreground uppercase tracking-wider">
                 Contributions
               </span>
-              <Activity className="h-5 w-5 text-emerald-400" />
+              <Activity className="h-5 w-5 text-neutral-900" />
             </div>
             <div>
               <div className="text-4xl font-extrabold tracking-tight font-mono text-foreground">
@@ -292,7 +292,7 @@ export default async function DeveloperProfilePage({
           </CardContent>
         </Card>
 
-        <Card className="border-border/40 bg-card/30 backdrop-blur-sm border-primary/20 shadow-[0_0_20px_rgba(16,185,129,0.02)]">
+        <Card className="border-border/40 bg-card/30 backdrop-blur-sm border-primary/20 shadow-[0_0_20px_rgba(0,0,0,0.03)]">
           <CardContent className="p-6 space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold font-mono text-muted-foreground uppercase tracking-wider">
@@ -412,7 +412,7 @@ export default async function DeveloperProfilePage({
 
               <div className="w-full bg-secondary h-2.5 rounded-full overflow-hidden border border-border/30">
                 <div
-                  className="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full"
+                  className="bg-gradient-to-r from-neutral-950 to-neutral-700 h-full rounded-full"
                   style={{ width: `${contributionRatio}%` }}
                 />
               </div>

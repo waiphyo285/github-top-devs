@@ -216,7 +216,7 @@ export function DeveloperCard({
 
             {/* Avatar in the middle */}
             <div
-              className={`mt-8 relative h-28 w-28 overflow-hidden rounded-full border-2 ${style.avatarBorder} p-1 bg-[#080c14] shadow-[0_0_20px_rgba(16,185,129,0.15)] shrink-0`}
+              className={`mt-8 relative h-28 w-28 overflow-hidden rounded-full border-2 ${style.avatarBorder} p-1 bg-[#080c14] shadow-[0_0_20px_rgba(0,0,0,0.35)] shrink-0`}
             >
               <img
                 src={dev.avatarUrl}

@@ -10,7 +10,7 @@ export default function NotFound() {
 
       <div className="relative z-10 space-y-6 max-w-lg">
         {/* Icon with animated pulse/glow */}
-        <div className="mx-auto w-24 h-24 rounded-full bg-secondary/50 border border-border flex items-center justify-center shadow-[0_0_50px_rgba(16,185,129,0.05)] mb-4">
+        <div className="mx-auto w-24 h-24 rounded-full bg-secondary/50 border border-border flex items-center justify-center shadow-[0_0_50px_rgba(0,0,0,0.05)] mb-4">
           <FileQuestion className="w-12 h-12 text-primary" />
         </div>
 

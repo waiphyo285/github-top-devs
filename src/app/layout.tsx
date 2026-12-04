@@ -38,9 +38,9 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         {/* Glassmorphic Ambient Background Blobs */}
-        <div className="absolute top-[5%] left-[-10%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-emerald-500/4 blur-[140px] pointer-events-none -z-20 animate-pulse-slow" style={{ animationDuration: '20s' }} />
-        <div className="absolute top-[40%] right-[-10%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-teal-400/4 blur-[150px] pointer-events-none -z-20 animate-pulse-slow" style={{ animationDuration: '24s', animationDelay: '3s' }} />
-        <div className="absolute bottom-[10%] left-[10%] w-[55vw] h-[55vw] max-w-[550px] max-h-[550px] rounded-full bg-emerald-900/5 blur-[160px] pointer-events-none -z-20 animate-pulse-slow" style={{ animationDuration: '28s', animationDelay: '6s' }} />
+        <div className="absolute top-[5%] left-[-10%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-neutral-900/[0.03] blur-[140px] pointer-events-none -z-20 animate-pulse-slow" style={{ animationDuration: '20s' }} />
+        <div className="absolute top-[40%] right-[-10%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-neutral-700/[0.03] blur-[150px] pointer-events-none -z-20 animate-pulse-slow" style={{ animationDuration: '24s', animationDelay: '3s' }} />
+        <div className="absolute bottom-[10%] left-[10%] w-[55vw] h-[55vw] max-w-[550px] max-h-[550px] rounded-full bg-neutral-950/[0.04] blur-[160px] pointer-events-none -z-20 animate-pulse-slow" style={{ animationDuration: '28s', animationDelay: '6s' }} />
 
         <Header />
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">

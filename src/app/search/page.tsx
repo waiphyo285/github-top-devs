@@ -83,7 +83,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     <div className="space-y-8 pb-12 max-w-4xl mx-auto w-full">
       <div className="space-y-4 w-full">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-neutral-950 to-neutral-600 bg-clip-text text-transparent">
             Global Search
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -110,7 +110,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               />
               <button
                 type="submit"
-                className="absolute right-2 px-6 py-2.5 bg-primary text-primary-foreground font-bold rounded-lg text-xs sm:text-sm hover:bg-primary/95 transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)] shrink-0"
+                className="absolute right-2 px-6 py-2.5 bg-primary text-primary-foreground font-bold rounded-lg text-xs sm:text-sm hover:bg-primary/90 transition-all shadow-[0_0_15px_rgba(0,0,0,0.12)] shrink-0"
               >
                 Search
               </button>

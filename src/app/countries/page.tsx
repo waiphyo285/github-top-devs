@@ -108,7 +108,7 @@ export default async function CountriesPage({ searchParams }: PageProps) {
         title={label}
         className={`inline-flex items-center gap-1.5 hover:text-primary transition-colors text-xs font-semibold px-2.5 py-1.5 rounded-lg border ${
           isActive
-            ? "bg-primary/10 text-primary border-primary/20 shadow-[0_0_10px_rgba(16,185,129,0.05)]"
+            ? "bg-primary/10 text-primary border-primary/20 shadow-[0_0_10px_rgba(0,0,0,0.05)]"
             : "border-border bg-card/40 text-muted-foreground"
         }`}
       >
@@ -122,7 +122,7 @@ export default async function CountriesPage({ searchParams }: PageProps) {
     <div className="space-y-8 pb-12">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-border/20 pb-6">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-neutral-950 to-neutral-600 bg-clip-text text-transparent">
             Explore Countries
           </h1>
           <p className="text-sm text-muted-foreground mt-1">

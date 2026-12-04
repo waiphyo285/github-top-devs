@@ -8,8 +8,6 @@ import {
   ArrowUpDown,
   ArrowUp,
   ArrowDown,
-  ChevronLeft,
-  ChevronRight,
   Users,
   MapPin,
   Building,
@@ -17,6 +15,7 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Combobox } from "@/components/custom/combobox";
+import { TablePagination } from "@/components/custom/table-pagination";
 
 export const metadata: Metadata = {
   title: "Global Developer Leaderboard | Github Top Devs",
@@ -131,7 +130,7 @@ export default async function DevelopersPage({ searchParams }: PageProps) {
     <div className="space-y-8 pb-12">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-border/20 pb-6">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+          <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-neutral-950 to-neutral-600 bg-clip-text text-transparent">
             Global Leaderboard
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -146,7 +145,7 @@ export default async function DevelopersPage({ searchParams }: PageProps) {
         </div>
       </div>
 
-      <Card className="sticky top-[64px] z-30 border border-emerald-200/60 bg-white/95 backdrop-blur-md shadow-md">
+      <Card className="sticky top-[64px] z-30 border border-black/10 bg-white/95 backdrop-blur-md shadow-md">
         <CardContent className="p-4">
           <form method="GET" className="grid grid-cols-1 md:grid-cols-12 gap-4">
             {sortBy !== "globalRank" && (
@@ -202,24 +201,25 @@ export default async function DevelopersPage({ searchParams }: PageProps) {
         </CardContent>
       </Card>
 
-      <div className="max-h-[600px] overflow-auto table-scroll border border-emerald-200/60 rounded-2xl bg-white/95 shadow-lg relative">
-        <table className="w-full text-left border-collapse">
-          <thead className="sticky top-0 z-20 bg-white shadow-sm border-b border-emerald-200/80">
-            <tr className="text-xs font-mono uppercase tracking-wider text-slate-500 bg-white">
-              <th className="py-4 px-6 font-medium w-20 sticky top-0 bg-white z-20 border-b border-emerald-200/80">Rank</th>
-              <th className="py-4 px-6 font-medium sticky top-0 bg-white z-20 border-b border-emerald-200/80">Developer</th>
-              <th className="py-4 px-6 font-medium w-36 text-right sticky top-0 bg-white z-20 border-b border-emerald-200/80">
-                {renderSortLink("followers", "Followers")}
-              </th>
-              <th className="py-4 px-6 font-medium w-40 text-right sticky top-0 bg-white z-20 border-b border-emerald-200/80">
-                {renderSortLink("publicContributions", "Contributions")}
-              </th>
-              <th className="py-4 px-6 font-medium w-36 text-right sticky top-0 bg-white z-20 border-b border-emerald-200/80">
-                {renderSortLink("score", "Score")}
-              </th>
-              <th className="py-4 px-6 font-medium w-44 sticky top-0 bg-white z-20 border-b border-emerald-200/80">Location</th>
-            </tr>
-          </thead>
+      <div className="overflow-hidden rounded-2xl border border-black/10 bg-white/95 shadow-lg">
+        <div className="max-h-[600px] overflow-auto table-scroll relative">
+          <table className="w-full text-left border-collapse">
+            <thead className="sticky top-0 z-20 bg-white shadow-sm border-b border-black/10">
+              <tr className="text-xs font-mono uppercase tracking-wider text-neutral-500 bg-white">
+                <th className="py-4 px-6 font-medium w-20 sticky top-0 bg-white z-20 border-b border-black/10">Rank</th>
+                <th className="py-4 px-6 font-medium sticky top-0 bg-white z-20 border-b border-black/10">Developer</th>
+                <th className="py-4 px-6 font-medium w-36 text-right sticky top-0 bg-white z-20 border-b border-black/10">
+                  {renderSortLink("followers", "Followers")}
+                </th>
+                <th className="py-4 px-6 font-medium w-40 text-right sticky top-0 bg-white z-20 border-b border-black/10">
+                  {renderSortLink("publicContributions", "Contributions")}
+                </th>
+                <th className="py-4 px-6 font-medium w-36 text-right sticky top-0 bg-white z-20 border-b border-black/10">
+                  {renderSortLink("score", "Score")}
+                </th>
+                <th className="py-4 px-6 font-medium w-44 sticky top-0 bg-white z-20 border-b border-black/10">Location</th>
+              </tr>
+            </thead>
           <tbody className="divide-y divide-border/20">
             {devs.length > 0 ? (
               devs.map((dev) => (
@@ -322,102 +322,20 @@ export default async function DevelopersPage({ searchParams }: PageProps) {
             )}
           </tbody>
         </table>
-      </div>
-
-      {totalPages > 1 && (
-        <div className="flex items-center justify-between border-t border-border/20 pt-6">
-          <div className="text-sm text-muted-foreground font-mono">
-            Page <span className="text-foreground font-bold">{page}</span> of{" "}
-            <span className="text-foreground font-bold">{totalPages}</span>
-          </div>
-
-          <div className="flex space-x-2">
-            {page > 1 ? (
-              <Link
-                href={`/developers${createQueryString({ page: page - 1 })}`}
-                className={buttonVariants({
-                  variant: "outline",
-                  className:
-                    "h-9 border-border hover:bg-secondary flex items-center gap-1 px-3 text-sm",
-                })}
-              >
-                <ChevronLeft className="h-4 w-4" />
-                <span>Prev</span>
-              </Link>
-            ) : (
-              <Button
-                variant="outline"
-                className="h-9 border-border disabled:opacity-50 flex items-center gap-1 cursor-not-allowed px-3 text-sm"
-                disabled
-              >
-                <ChevronLeft className="h-4 w-4" />
-                <span>Prev</span>
-              </Button>
-            )}
-
-            <div className="hidden sm:flex space-x-1">
-              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                let p = page;
-                if (page <= 3) {
-                  p = i + 1;
-                } else if (page >= totalPages - 2) {
-                  p = totalPages - 4 + i;
-                } else {
-                  p = page - 2 + i;
-                }
-
-                if (p < 1 || p > totalPages) return null;
-
-                const isCurrent = page === p;
-                return isCurrent ? (
-                  <Button
-                    key={p}
-                    variant="default"
-                    className="h-9 w-9 p-0 font-mono bg-primary text-primary-foreground font-bold text-sm"
-                  >
-                    <span>{p}</span>
-                  </Button>
-                ) : (
-                  <Link
-                    key={p}
-                    href={`/developers${createQueryString({ page: p })}`}
-                    className={buttonVariants({
-                      variant: "outline",
-                      className:
-                        "h-9 w-9 p-0 font-mono border-border hover:bg-secondary flex items-center justify-center text-sm",
-                    })}
-                  >
-                    {p}
-                  </Link>
-                );
-              })}
-            </div>
-
-            {page < totalPages ? (
-              <Link
-                href={`/developers${createQueryString({ page: page + 1 })}`}
-                className={buttonVariants({
-                  variant: "outline",
-                  className:
-                    "h-9 border-border hover:bg-secondary flex items-center gap-1 px-3 text-sm",
-                })}
-              >
-                <span>Next</span>
-                <ChevronRight className="h-4 w-4" />
-              </Link>
-            ) : (
-              <Button
-                variant="outline"
-                className="h-9 border-border disabled:opacity-50 flex items-center gap-1 cursor-not-allowed px-3 text-sm"
-                disabled
-              >
-                <span>Next</span>
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            )}
-          </div>
         </div>
-      )}
+
+        <TablePagination
+          page={page}
+          totalPages={totalPages}
+          basePath="/developers"
+          queryParams={{
+            search: search || undefined,
+            country: country || undefined,
+            sortBy: sortBy !== "globalRank" ? sortBy : undefined,
+            sortOrder: sortOrder !== "asc" ? sortOrder : undefined,
+          }}
+        />
+      </div>
     </div>
   );
 }

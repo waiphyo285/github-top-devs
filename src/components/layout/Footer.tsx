@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 
@@ -6,13 +7,20 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-emerald-200/60 bg-white/80 backdrop-blur-md text-slate-600">
+    <footer className="w-full border-t border-black/10 bg-white/80 backdrop-blur-md text-neutral-600">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand section */}
           <div className="flex flex-col space-y-3">
             <div className="flex items-center space-x-2">
-              <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+              <Image
+                src="/logo.png"
+                alt="Github Top Devs logo"
+                width={24}
+                height={24}
+                className="h-6 w-6 rounded-md object-contain"
+              />
+              <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-neutral-950 to-neutral-700 bg-clip-text text-transparent">
                 Github Top Devs
               </span>
             </div>
@@ -80,7 +88,7 @@ export const Footer: React.FC = () => {
           <p>&copy; {currentYear} Github Top Devs. All rights reserved.</p>
           <div className="flex items-center space-x-1">
             <span>Built for developers with</span>
-            <Heart className="h-3 w-3 text-emerald-500 fill-emerald-500" />
+            <Heart className="h-3 w-3 text-neutral-950 fill-neutral-950" />
           </div>
         </div>
       </div>

@@ -16,7 +16,7 @@ export default function AboutPage() {
   return (
     <div className="space-y-12 pb-12 max-w-4xl mx-auto">
       <div className="border-b border-border/20 pb-6">
-        <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent flex items-center gap-2.5">
+        <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-neutral-950 to-neutral-600 bg-clip-text text-transparent flex items-center gap-2.5">
           <span>About</span>
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
