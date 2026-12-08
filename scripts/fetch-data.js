@@ -7,8 +7,8 @@ const CONFIG_URL =
 const CACHE_BASE_URL =
   "https://raw.githubusercontent.com/gayanvoice/top-github-users/main/cache";
 
-const CONTRIBUTION_WEIGHT = 0.7;
-const FOLLOWER_WEIGHT = 0.3;
+const CONTRIBUTION_WEIGHT = 0.8;
+const FOLLOWER_WEIGHT = 0.2;
 
 const dataDir = path.join(__dirname, "..", "data");
 const countriesDataDir = path.join(dataDir, "countries");
@@ -75,7 +75,7 @@ function scoreAndRankDevelopers(allDevelopers, countryDevsMap) {
     dev.score = round1(CONTRIBUTION_WEIGHT * rawC + FOLLOWER_WEIGHT * rawF);
   }
 
-  // Assign global rank across the entire developer population by 70/30 score
+  // Assign global rank across the entire developer population by 80/20 score
   allDevelopers.sort(compareByScore);
   allDevelopers.forEach((dev, idx) => {
     dev.globalRank = idx + 1;

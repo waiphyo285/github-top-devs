@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export const metadata: Metadata = {
   title: "About | Github Top Devs",
   description:
-    "Learn about the GitHub Top Devs 70/30 normalized ranking methodology, open-source contribution scoring, and data sourcing pipeline.",
+    "Learn about the GitHub Top Devs 80/20 normalized ranking methodology, open-source contribution scoring, and data sourcing pipeline.",
 };
 
 export const revalidate = 3600;
@@ -20,7 +20,7 @@ export default function AboutPage() {
           <span>About</span>
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Learn about our metrics, 70/30 ranking methodology, and data sourcing
+          Learn about our metrics, 80/20 ranking methodology, and data sourcing
           pipeline.
         </p>
       </div>
@@ -37,7 +37,7 @@ export default function AboutPage() {
           <CardHeader className="bg-card/40 border-b border-border/30">
             <CardTitle className="text-base font-bold flex items-center gap-2">
               <Zap className="h-4.5 w-4.5 text-primary" />
-              <span>Normalized 70/30 Score Formula</span>
+              <span>Normalized 80/20 Score Formula</span>
             </CardTitle>
           </CardHeader>
           <CardContent className="p-6 space-y-5">
@@ -55,7 +55,7 @@ export default function AboutPage() {
                 Formula (0–100 Scale)
               </span>
               <code className="text-base sm:text-lg font-mono font-bold text-primary bg-background px-4 py-2 rounded-lg border border-border">
-                Score = (0.70 &times; C) + (0.30 &times; F)
+                Score = (0.80 &times; C) + (0.20 &times; F)
               </code>
               <span className="text-xs text-muted-foreground">
                 C = normalized public contribution score (0–100) &middot; F =
@@ -67,7 +67,7 @@ export default function AboutPage() {
               <div className="space-y-2">
                 <h4 className="text-sm font-bold text-foreground flex items-center gap-1.5">
                   <BookOpen className="h-4 w-4 text-primary" />
-                  <span>70% Contribution Score</span>
+                  <span>80% Contribution Score</span>
                 </h4>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Measures verifiable public open-source activity—commits,
@@ -79,7 +79,7 @@ export default function AboutPage() {
               <div className="space-y-2">
                 <h4 className="text-sm font-bold text-foreground flex items-center gap-1.5">
                   <Users className="h-4 w-4 text-primary" />
-                  <span>30% Community Score</span>
+                  <span>20% Community Score</span>
                 </h4>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Measures GitHub followers as an indicator of community reach

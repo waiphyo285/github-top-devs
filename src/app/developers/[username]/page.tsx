@@ -308,7 +308,7 @@ export default async function DeveloperProfilePage({
                 </span>
               </div>
               <p className="text-xs text-muted-foreground mt-1.5">
-                70% Contributions + 30% Followers
+                80% Contributions + 20% Followers
               </p>
             </div>
           </CardContent>
