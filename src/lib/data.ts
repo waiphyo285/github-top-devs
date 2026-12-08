@@ -14,6 +14,8 @@ export interface Developer {
   countryName: string;
   countryRank: number;
   globalRank: number;
+  contributionScore?: number;
+  followerScore?: number;
   score: number;
 }
 

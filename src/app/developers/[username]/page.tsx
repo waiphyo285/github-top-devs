@@ -302,10 +302,13 @@ export default async function DeveloperProfilePage({
             </div>
             <div>
               <div className="text-4xl font-extrabold tracking-tight font-mono text-primary">
-                {dev.score.toLocaleString()}
+                {dev.score.toFixed(1)}
+                <span className="text-lg font-semibold text-muted-foreground">
+                  /100
+                </span>
               </div>
               <p className="text-xs text-muted-foreground mt-1.5">
-                Followers + Total Contributions
+                70% Contributions + 30% Followers
               </p>
             </div>
           </CardContent>
@@ -423,8 +426,8 @@ export default async function DeveloperProfilePage({
                 <strong>Global Ranking:</strong>{" "}
                 {dev.globalRank && dev.globalRank > 0 ? (
                   <>
-                    With a score index of{" "}
-                    <strong>{dev.score.toLocaleString()}</strong>, this
+                    With a normalized score of{" "}
+                    <strong>{dev.score.toFixed(1)}/100</strong>, this
                     developer ranks{" "}
                     <strong>#{dev.globalRank.toLocaleString()}</strong>{" "}
                     worldwide.

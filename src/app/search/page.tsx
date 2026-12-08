@@ -221,7 +221,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                           Score
                         </span>
                         <span className="text-sm font-bold font-mono text-primary">
-                          {dev.score.toLocaleString()}
+                          {dev.score.toFixed(1)}
                         </span>
                       </div>
 

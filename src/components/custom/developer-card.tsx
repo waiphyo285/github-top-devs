@@ -302,7 +302,7 @@ export function DeveloperCard({
                 <div
                   className={`text-xs font-extrabold font-mono ${textClass} mt-0.5`}
                 >
-                  {dev.score.toLocaleString()}
+                  {dev.score.toFixed(1)}
                 </div>
               </div>
             </div>

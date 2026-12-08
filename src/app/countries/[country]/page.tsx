@@ -343,7 +343,7 @@ export default async function CountryDetailPage({
                   </td>
 
                   <td className="py-4 px-6 text-right font-mono font-bold text-primary">
-                    {dev.score.toLocaleString()}
+                    {dev.score.toFixed(1)}
                   </td>
 
                   <td className="py-4 px-6 text-center">
